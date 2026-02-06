@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="hero">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <p class="greeting">Hello, I'm</p>
+            <h1 class="gradient-text">{{ info.name }}</h1>
+            <h2>{{ info.role }}</h2>
+            <p class="tagline">{{ info.tagline }}</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Hire Me</a>
+                <a href="{{ url_for('projects') }}" class="btn btn-outline">View Work</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='images/profile.jpeg') }}" onerror="this.src='https://ui-avatars.com/api/?name=Atharv+Thakur&background=0D8ABC&color=fff&size=500'" alt="Atharv Thakur" class="glass-img">
+        </div>
+    </div>
+</header>
+
+<section id="about" class="section">
+    <div class="container">
+        <h2 class="section-title">About & Education</h2>
+        <div class="about-grid">
+            <div class="about-card glass">
+                <h3>Who am I?</h3>
+                <p>{{ info.bio }}</p>
+            </div>
+            <div class="education-list">
+                {% for edu in education %}
+                <div class="edu-card glass">
+                    <div class="edu-icon"><i class="fa-solid {{ edu.icon }}"></i></div>
+                    <div class="edu-details">
+                        <h4>{{ edu.institution }}</h4>
+                        <span class="degree">{{ edu.degree }}</span>
+                        <span class="year">{{ edu.year }}</span>
+                        <p>{{ edu.desc }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="section">
+    <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            {% for skill in skills %}
+            <div class="skill-card glass">
+                <i class="{{ skill.icon }}"></i>
+                <p>{{ skill.name }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section">
+    <div class="container">
+        <div class="contact-box glass">
+            <h2 class="section-title">Get In Touch</h2>
+            <form action="{{ url_for('contact') }}" method="POST">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Your Name" required class="glass-input">
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Your Email" required class="glass-input">
+                </div>
+                <div class="form-group">
+                    <textarea name="message" rows="5" placeholder="Your Message" required class="glass-input"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
