@@ -72,8 +72,8 @@ PROJECTS = [
     {
         "title": "Autonomous Smart Car",
         "category": "NXP Smart Car Challenge | Top 5",
-        "description": "Led the controls and autonomy team. YOLOv5n traffic sign detection at 95.7% precision and 40 ms latency, camera-LiDAR fusion, and curvature-based speed control, deployed on the NXP NavQPlus.",
-        "tech": ["ROS 2", "YOLOv5n", "LiDAR", "Gazebo", "CAN bus"],
+        "description": "Led the controls and autonomy team. A smart robot car capable of traffic sign detection with YOLOv5n at 95.7% precision and 40 ms latency, camera-LiDAR fusion for lane tracking and obstacle avoidance using OpenCV, deployed on the ARM microcontroller.",
+        "tech": ["ROS 2", "YOLO", "LiDAR", "Gazebo", "OpenCV"],
         "link": "https://www.authorea.com/doi/full/10.22541/au.175388109.98080427/v1",
         "link_text": "Read the preprint",
         "images": ["buggy.jpeg", "NXP2.jpeg", "SIM1.jpeg"],
@@ -81,7 +81,7 @@ PROJECTS = [
     {
         "title": "Path Planning with Moving Obstacles",
         "category": "Robotics | Purdue team lab",
-        "description": "RRT* planning on a physical rover. It replanned after 3 mid-run obstacle moves across two tests and kept the 0.45 m clearance in the logged data.",
+        "description": "RRT* path planning on a physical rover. It replanned after 3 mid-run obstacle moves across two tests and kept the 0.45 m clearance in the logged data.",
         "tech": ["RRT*", "MATLAB", "Motion planning"],
         "link": "",
         "link_text": "",
@@ -93,7 +93,7 @@ PROJECTS = [
         "title": "Spacecraft Attitude Control System (ADCS)",
         "category": "Spacecraft GNC | Purdue course project",
         "description": "Designed an attitude determination and control system: an MEKF estimates attitude from star camera and gyro measurements, and a Lyapunov-based controller drives the reaction wheels.",
-        "tech": ["MEKF", "Lyapunov control", "Reaction wheels", "Quaternions"],
+        "tech": ["Kalman Filtering", "Lyapunov stability", "Torque Control", "Quaternions"],
         "link": "",
         "link_text": "",
         "videos": [
@@ -103,8 +103,8 @@ PROJECTS = [
     {
         "title": "Robust Flight Control",
         "category": "Graduate thesis | In progress",
-        "description": "H-infinity loop shaping for attitude control, with gradient-based controller tuning in CasADi on F-16 dynamics.",
-        "tech": ["H-infinity", "CasADi", "Rumoca", "Modelica"],
+        "description": "H-infinity loop shaping for attitude control, with gradient-based controller tuning in CasADi on drone dynamics. Currently exploring reinforcement learning to tune the controller gains while meeting singular value bounds at low and high frequencies.",
+        "tech": ["H-infinity", "Reinforcement Learning", "Rumoca", "Modelica"],
         "link": "",
         "link_text": "",
         "videos": [
@@ -136,9 +136,9 @@ PROJECTS = [
     {
         "title": "Lunar Radiation Modeling",
         "category": "Machine learning | Research",
-        "description": "Predicted lunar surface radiation with 81.47% accuracy from NASA OLTARIS and CRaTER data. Presented at ISSRDC 2023.",
+        "description": "Predicted lunar surface radiation with 81.47% accuracy from NASA OLTARIS and CRaTER datasets. Endorsed at International Space Station Research and Development Conference (2023) and published in American Journal of Astronomy and Astrophysics (2024).",
         "tech": ["Python", "ARIMA", "PCA"],
-        "link": "https://doi.org/10.11648/j.ajaa.20241103.11",
+        "link": "https://www.sciencepg.com/article/10.11648/j.ajaa.20241103.11",
         "link_text": "Read the full paper",
         "videos": [
             {"file": "moon.mp4", "caption": "Illustration: cosmic rays hitting the Moon. Colors show surface brightness, not radiation data"},
