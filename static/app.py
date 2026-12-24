@@ -120,7 +120,7 @@ PROJECTS = [
     {
         "title": "Pursuit-Evasion on Physical Robots",
         "category": "Multi-agent systems | Purdue team lab",
-        "description": "Chaser and evader control with real-time position feedback from Qualisys motion capture.",
+        "description": "MPC-controlled chaser robot that evaluates 169 candidate control sequences per update over a 1.4 s horizon and intercepted the evader in 6 seconds, with Qualisys motion capture feedback.",
         "tech": ["MATLAB", "Qualisys", "Feedback control"],
         "link": "",
         "link_text": "",
