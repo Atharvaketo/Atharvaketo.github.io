@@ -1,0 +1,148 @@
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+# --- DATA CONFIGURATION (HARDCODED) ---
+INFO = {
+    "name": "Atharva Thakur",
+    "role": "Robotics, GNC & Controls Engineer",
+    "tagline": "I build control, estimation, and navigation software and test it on real robots.",
+    "bio": "I'm an aerospace engineering master's student at Purdue, specializing in autonomy and control. I led the controls and autonomy team to a top-5 finish in the NXP Smart Car Challenge, and my thesis is on robust flight control. I'm looking for a Summer 2027 internship in GNC, controls, or robotics.",
+    "email": "thakur67@purdue.edu",
+    "linkedin": "https://www.linkedin.com/in/atharva-thakur-92339a248/",
+    "github": "https://github.com/Atharvaketo",
+}
+
+EDUCATION = [
+    {
+        "institution": "Purdue University",
+        "degree": "MS in Aerospace Engineering, Autonomy and Control",
+        "year": "Aug 2026 - Present",
+        "desc": "Coursework: Estimation and Control Laboratory, Attitude Determination and Control, Numerical Analysis.",
+        "icon": "fa-plane-departure",
+    },
+    {
+        "institution": "COEP Technological University",
+        "degree": "B.Tech in Electronics and Telecommunication Engineering",
+        "year": "May 2021 - May 2025",
+        "desc": "GPA: 3.50 / 4.00",
+        "icon": "fa-microchip",
+    },
+]
+
+EXPERIENCE = [
+    {
+        "title": "Incoming Graduate Teaching Assistant, Aerospace Control Systems",
+        "org": "Purdue University",
+        "year": "Jan 2027 - May 2027",
+        "desc": "Lab instruction on feedback control experiments, including the inverted pendulum.",
+        "icon": "fa-chalkboard-user",
+    },
+    {
+        "title": "Controls and Simulation Intern",
+        "org": "Bharat Forge Aerospace",
+        "year": "Apr 2025 - Jul 2025",
+        "desc": "Sensorless field-oriented motor control for a turbojet starter-generator in Simulink, using a sliding-mode observer.",
+        "icon": "fa-gears",
+    },
+    {
+        "title": "Systems Integration & Test Intern",
+        "org": "DRDO",
+        "year": "May 2024 - Jul 2024",
+        "desc": "C++/Qt interface for real-time data logging in aerospace cable harness tests.",
+        "icon": "fa-plug-circle-check",
+    },
+]
+
+SKILLS = [
+    {"name": "Control Design", "icon": "fa-solid fa-sliders"},
+    {"name": "Kalman Filtering", "icon": "fa-solid fa-wave-square"},
+    {"name": "Path Planning", "icon": "fa-solid fa-route"},
+    {"name": "Sensor Fusion", "icon": "fa-solid fa-satellite-dish"},
+    {"name": "Computer Vision", "icon": "fa-solid fa-eye"},
+    {"name": "ROS 2 / Gazebo", "icon": "fa-solid fa-robot"},
+    {"name": "MATLAB / Simulink", "icon": "fa-solid fa-chart-line"},
+    {"name": "Python", "icon": "fa-brands fa-python"},
+    {"name": "C++", "icon": "fa-solid fa-code"},
+]
+
+# The first 3 projects also show on the home page.
+# "link": leave "" to hide the button. "image": a file name in static/images/projects/
+PROJECTS = [
+    {
+        "title": "Autonomous Smart Car",
+        "category": "NXP Smart Car Challenge | Top 5",
+        "description": "Led the controls and autonomy team. YOLOv5n traffic sign detection at 95.7% precision and 40 ms latency, camera-LiDAR fusion, and curvature-based speed control, deployed on the NXP NavQPlus.",
+        "tech": ["ROS 2", "YOLOv5n", "LiDAR", "Gazebo", "CAN bus"],
+        "link": "https://www.authorea.com/doi/full/10.22541/au.175388109.98080427/v1",
+        "link_text": "Read the preprint",
+        "image": "",
+    },
+    {
+        "title": "Path Planning with Moving Obstacles",
+        "category": "Robotics | Purdue team lab",
+        "description": "RRT* planning on a physical rover. It replanned after 3 mid-run obstacle moves across two tests and kept the 0.45 m clearance in the logged data.",
+        "tech": ["RRT*", "MATLAB", "Motion planning"],
+        "link": "",
+        "link_text": "",
+        "image": "",
+    },
+    {
+        "title": "Spacecraft Attitude Control System (ADCS)",
+        "category": "Spacecraft GNC | Purdue course project",
+        "description": "Designed an attitude determination and control system: an MEKF estimates attitude from star camera and gyro measurements, and a Lyapunov-based controller drives the reaction wheels.",
+        "tech": ["MEKF", "Lyapunov control", "Reaction wheels", "Quaternions"],
+        "link": "",
+        "link_text": "",
+        "image": "",
+    },
+    {
+        "title": "Robust Flight Control",
+        "category": "Graduate thesis | In progress",
+        "description": "H-infinity loop shaping for attitude control, with gradient-based controller tuning in CasADi on F-16 dynamics.",
+        "tech": ["H-infinity", "CasADi", "Rumoca", "Modelica"],
+        "link": "",
+        "link_text": "",
+        "image": "",
+    },
+    {
+        "title": "Multi-Robot Formation Control",
+        "category": "Multi-agent systems | Purdue team lab",
+        "description": "Graph Laplacian consensus that brings 3 simulated robots into a 1 m triangle with under 0.1% spacing error in 269 iterations.",
+        "tech": ["Consensus control", "Graph theory", "MATLAB"],
+        "link": "",
+        "link_text": "",
+        "image": "",
+    },
+    {
+        "title": "Pursuit-Evasion on Physical Robots",
+        "category": "Multi-agent systems | Purdue team lab",
+        "description": "Chaser and evader control with real-time position feedback from Qualisys motion capture.",
+        "tech": ["MATLAB", "Qualisys", "Feedback control"],
+        "link": "",
+        "link_text": "",
+        "image": "",
+    },
+    {
+        "title": "Lunar Radiation Modeling",
+        "category": "Machine learning | Research",
+        "description": "Predicted lunar surface radiation with 81.47% accuracy from NASA OLTARIS and CRaTER data. Presented at ISSRDC 2023.",
+        "tech": ["Python", "ARIMA", "PCA"],
+        "link": "",
+        "link_text": "",
+        "image": "",
+    },
+]
+
+# --- ROUTES ---
+
+@app.route('/')
+def index():
+    return render_template('index.html', info=INFO, education=EDUCATION, experience=EXPERIENCE, skills=SKILLS, projects=PROJECTS[:3])
+
+@app.route('/projects/')
+def projects():
+    return render_template('projects.html', info=INFO, projects=PROJECTS)
+
+if __name__ == '__main__':
+    app.run()
