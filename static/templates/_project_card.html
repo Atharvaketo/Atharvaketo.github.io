@@ -1,6 +1,8 @@
 <div class="project-card glass">
-    {% if project.image %}
-    <img class="project-img" src="{{ url_for('static', filename='images/projects/' ~ project.image) }}" alt="{{ project.title }}">
+    {% if project.video %}
+    <video class="project-img" src="{{ url_for('static', filename='images/' ~ project.video) }}" autoplay muted loop playsinline controls></video>
+    {% elif project.image %}
+    <img class="project-img" src="{{ url_for('static', filename='images/' ~ project.image) }}" alt="{{ project.title }}">
     {% endif %}
     <span class="category">{{ project.category }}</span>
     <h3>{{ project.title }}</h3>
