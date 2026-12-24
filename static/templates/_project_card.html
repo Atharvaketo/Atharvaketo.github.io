@@ -1,5 +1,6 @@
 <div class="project-card glass">
     {% if project.videos %}
+    <div class="slider">
     <div class="gallery">
         {% for clip in project.videos %}
         <figure class="clip">
@@ -8,13 +9,20 @@
         </figure>
         {% endfor %}
     </div>
+    <button type="button" class="arrow arrow-left" onclick="slide(this, -1)" aria-label="Previous">&#10094;</button>
+    <button type="button" class="arrow arrow-right" onclick="slide(this, 1)" aria-label="Next">&#10095;</button>
+    </div>
     {% elif project.video %}
     <video class="project-img" src="{{ url_for('static', filename='images/' ~ project.video) }}" autoplay muted loop playsinline controls></video>
     {% elif project.images %}
+    <div class="slider">
     <div class="gallery">
         {% for photo in project.images %}
         <img class="project-img" src="{{ url_for('static', filename='images/' ~ photo) }}" alt="{{ project.title }}">
         {% endfor %}
+    </div>
+    <button type="button" class="arrow arrow-left" onclick="slide(this, -1)" aria-label="Previous">&#10094;</button>
+    <button type="button" class="arrow arrow-right" onclick="slide(this, 1)" aria-label="Next">&#10095;</button>
     </div>
     {% elif project.image %}
     <img class="project-img" src="{{ url_for('static', filename='images/' ~ project.image) }}" alt="{{ project.title }}">

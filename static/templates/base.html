@@ -74,5 +74,15 @@
         navLinks.classList.toggle('active');
     });
     </script>
+    <script>
+        // Arrow buttons on project photos and videos. Loops around at both ends.
+        function slide(button, step) {
+            const gallery = button.parentNode.querySelector('.gallery');
+            const count = gallery.children.length;
+            const width = gallery.clientWidth + 10;
+            const now = Math.round(gallery.scrollLeft / width);
+            gallery.scrollTo({ left: ((now + step + count) % count) * width, behavior: 'smooth' });
+        }
+    </script>
 </body>
 </html>

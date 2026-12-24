@@ -149,3 +149,10 @@ footer { padding: 30px 0; text-align: center; margin-top: 50px; border-radius: 1
 .gallery .clip { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
 .gallery .clip .project-img { display: block; }
 .gallery figcaption { font-size: 0.8rem; opacity: 0.8; margin-bottom: 8px; }
+.slider { position: relative; }
+.slider .gallery { scrollbar-width: none; }
+.slider .gallery::-webkit-scrollbar { display: none; }
+.arrow { position: absolute; top: 72px; width: 36px; height: 36px; border: none; border-radius: 50%; background: rgba(15, 23, 42, 0.75); color: #fff; font-size: 1rem; line-height: 1; cursor: pointer; z-index: 2; }
+.arrow:hover { background: #38bdf8; color: #0f172a; }
+.arrow-left { left: 8px; }
+.arrow-right { right: 8px; }
