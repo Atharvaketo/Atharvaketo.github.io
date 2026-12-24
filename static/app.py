@@ -88,7 +88,6 @@ PROJECTS = [
         "videos": [
             {"file": "replanning.mp4", "caption": "Replanning around a moved obstacle (3x speed)"},
             {"file": "chase.mp4", "caption": "Pursuit-evasion: one robot chasing another"},
-            {"file": "rover-run.mp4", "caption": "Rover driving on its own"},
         ],
     },
     {
