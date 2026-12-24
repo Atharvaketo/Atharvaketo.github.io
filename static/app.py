@@ -76,7 +76,7 @@ PROJECTS = [
         "tech": ["ROS 2", "YOLOv5n", "LiDAR", "Gazebo", "CAN bus"],
         "link": "https://www.authorea.com/doi/full/10.22541/au.175388109.98080427/v1",
         "link_text": "Read the preprint",
-        "image": "",
+        "images": ["buggy.jpeg", "NXP2.jpeg", "SIM1.jpeg"],
     },
     {
         "title": "Path Planning with Moving Obstacles",
