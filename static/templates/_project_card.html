@@ -1,5 +1,14 @@
 <div class="project-card glass">
-    {% if project.video %}
+    {% if project.videos %}
+    <div class="gallery">
+        {% for clip in project.videos %}
+        <figure class="clip">
+            <video class="project-img" src="{{ url_for('static', filename='images/' ~ clip.file) }}" autoplay muted loop playsinline controls></video>
+            <figcaption>{{ clip.caption }}</figcaption>
+        </figure>
+        {% endfor %}
+    </div>
+    {% elif project.video %}
     <video class="project-img" src="{{ url_for('static', filename='images/' ~ project.video) }}" autoplay muted loop playsinline controls></video>
     {% elif project.images %}
     <div class="gallery">

@@ -85,7 +85,11 @@ PROJECTS = [
         "tech": ["RRT*", "MATLAB", "Motion planning"],
         "link": "",
         "link_text": "",
-        "image": "",
+        "videos": [
+            {"file": "replanning.mp4", "caption": "Replanning around a moved obstacle (3x speed)"},
+            {"file": "chase.mp4", "caption": "Pursuit-evasion: one robot chasing another"},
+            {"file": "rover-run.mp4", "caption": "Rover driving on its own"},
+        ],
     },
     {
         "title": "Spacecraft Attitude Control System (ADCS)",
