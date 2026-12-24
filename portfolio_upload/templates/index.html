@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="hero">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <p class="greeting">Hello, I'm</p>
+            <h1 class="gradient-text">{{ info.name }}</h1>
+            <h2>{{ info.role }}</h2>
+            <p class="tagline">{{ info.tagline }}</p>
+            <div class="cta-buttons">
+                <a href="{{ url_for('static', filename='files/Atharva_Thakur_Resume.pdf') }}" target="_blank" class="btn btn-primary">Resume</a>
+                <a href="{{ url_for('projects') }}" class="btn btn-outline">View Work</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='images/profile.jpeg') }}" onerror="this.src='https://ui-avatars.com/api/?name=Atharva+Thakur&background=0D8ABC&color=fff&size=500'" alt="Atharva Thakur" class="glass-img">
+        </div>
+    </div>
+</header>
+
+<section id="about" class="section">
+    <div class="container">
+        <h2 class="section-title">About & Education</h2>
+        <div class="about-grid">
+            <div class="about-card glass">
+                <h3>Who am I?</h3>
+                <p>{{ info.bio }}</p>
+            </div>
+            <div class="education-list">
+                {% for edu in education %}
+                <div class="edu-card glass">
+                    <div class="edu-icon"><i class="fa-solid {{ edu.icon }}"></i></div>
+                    <div class="edu-details">
+                        <h4>{{ edu.institution }}</h4>
+                        <span class="degree">{{ edu.degree }}</span>
+                        <span class="year">{{ edu.year }}</span>
+                        <p>{{ edu.desc }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="experience" class="section">
+    <div class="container">
+        <h2 class="section-title">Experience</h2>
+        {% for job in experience %}
+        <div class="edu-card glass">
+            <div class="edu-icon"><i class="fa-solid {{ job.icon }}"></i></div>
+            <div class="edu-details">
+                <h4>{{ job.title }}</h4>
+                <span class="degree">{{ job.org }}</span>
+                <span class="year">{{ job.year }}</span>
+                <p>{{ job.desc }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="featured" class="section">
+    <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            {% for project in projects %}
+            {% include '_project_card.html' %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="section">
+    <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            {% for skill in skills %}
+            <div class="skill-card glass">
+                <i class="{{ skill.icon }}"></i>
+                <p>{{ skill.name }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section">
+    <div class="container">
+        <div class="contact-box glass">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="contact-text">Email is the best way to reach me.</p>
+            <a href="mailto:{{ info.email }}" class="btn btn-primary">{{ info.email }}</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
