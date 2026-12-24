@@ -6,7 +6,7 @@ app = Flask(__name__)
 INFO = {
     "name": "Atharva Thakur",
     "role": "Aerospace(Autonomy & Control) Engineer",
-    "tagline": "I teach robots where they are, where to go, and how to get there. (Guidance, Navigation and control in plain words)",
+    "tagline": "I teach robots where they are, where to go, and how to get there. (Guidance, navigation, and control.)",
     "bio": "I'm an Aerospace engineering master's student at Purdue, working at the PURT lab on H-infinity control and exploring how to combine it with Reinforcement learning to keep drones stable. Before that, I led the autonomy and control stack for a self-driving robot, sponsored by NXP Semiconductors.",
     "email": "thakur67@purdue.edu",
     "linkedin": "https://www.linkedin.com/in/atharva-thakur-92339a248/",
