@@ -7,6 +7,8 @@
         <img class="project-img" src="{{ url_for('static', filename='images/' ~ photo) }}" alt="{{ project.title }}">
         {% endfor %}
     </div>
+    {% elif project.image %}
+    <img class="project-img" src="{{ url_for('static', filename='images/' ~ project.image) }}" alt="{{ project.title }}">
     {% endif %}
     <span class="category">{{ project.category }}</span>
     <h3>{{ project.title }}</h3>
