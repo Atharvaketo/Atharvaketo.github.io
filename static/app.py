@@ -87,7 +87,6 @@ PROJECTS = [
         "link_text": "",
         "videos": [
             {"file": "replanning.mp4", "caption": "Replanning around a moved obstacle (3x speed)"},
-            {"file": "chase.mp4", "caption": "Pursuit-evasion: one robot chasing another"},
         ],
     },
     {
@@ -97,7 +96,9 @@ PROJECTS = [
         "tech": ["MEKF", "Lyapunov control", "Reaction wheels", "Quaternions"],
         "link": "",
         "link_text": "",
-        "image": "",
+        "videos": [
+            {"file": "adcs.mp4", "caption": "Simulation: reaction wheels turning a satellite to its target (6x speed)"},
+        ],
     },
     {
         "title": "Robust Flight Control",
@@ -106,7 +107,9 @@ PROJECTS = [
         "tech": ["H-infinity", "CasADi", "Rumoca", "Modelica"],
         "link": "",
         "link_text": "",
-        "image": "",
+        "videos": [
+            {"file": "h-infinity-yaw.mp4", "caption": "Simulation: H-infinity control correcting a drone's yaw after gusts"},
+        ],
     },
     {
         "title": "Multi-Robot Formation Control",
@@ -115,7 +118,9 @@ PROJECTS = [
         "tech": ["Consensus control", "Graph theory", "MATLAB"],
         "link": "",
         "link_text": "",
-        "image": "",
+        "videos": [
+            {"file": "formation.mp4", "caption": "Simulation: three robots forming a 1 m triangle"},
+        ],
     },
     {
         "title": "Pursuit-Evasion on Physical Robots",
@@ -124,16 +129,20 @@ PROJECTS = [
         "tech": ["MATLAB", "Qualisys", "Feedback control"],
         "link": "",
         "link_text": "",
-        "image": "",
+        "videos": [
+            {"file": "chase.mp4", "caption": "One robot chasing another in the lab"},
+        ],
     },
     {
         "title": "Lunar Radiation Modeling",
         "category": "Machine learning | Research",
         "description": "Predicted lunar surface radiation with 81.47% accuracy from NASA OLTARIS and CRaTER data. Presented at ISSRDC 2023.",
         "tech": ["Python", "ARIMA", "PCA"],
-        "link": "",
-        "link_text": "",
-        "image": "",
+        "link": "https://doi.org/10.11648/j.ajaa.20241103.11",
+        "link_text": "Read the full paper",
+        "videos": [
+            {"file": "moon.mp4", "caption": "Illustration: cosmic rays hitting the Moon. Colors show surface brightness, not radiation data"},
+        ],
     },
 ]
 
