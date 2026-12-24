@@ -5,9 +5,9 @@ app = Flask(__name__)
 # --- DATA CONFIGURATION (HARDCODED) ---
 INFO = {
     "name": "Atharva Thakur",
-    "role": "Robotics, GNC & Controls Engineer",
-    "tagline": "I build control, estimation, and navigation software and test it on real robots.",
-    "bio": "I'm an aerospace engineering master's student at Purdue, specializing in autonomy and control. I led the controls and autonomy team to a top-5 finish in the NXP Smart Car Challenge, and my thesis is on robust flight control. I'm looking for a Summer 2027 internship in GNC, controls, or robotics.",
+    "role": "Aerospace(Autonomy & Control) Engineer",
+    "tagline": "I teach robots where they are, where to go, and how to get there. (Guidance, Navigation and control in plain words)",
+    "bio": "I'm an Aerospace engineering master's student at Purdue, working at the PURT lab on H-infinity control and exploring how to combine it with Reinforcement learning to keep drones stable. Before that, I led the autonomy and control stack for a self-driving robot, sponsored by NXP Semiconductors.",
     "email": "thakur67@purdue.edu",
     "linkedin": "https://www.linkedin.com/in/atharva-thakur-92339a248/",
     "github": "https://github.com/Atharvaketo",
