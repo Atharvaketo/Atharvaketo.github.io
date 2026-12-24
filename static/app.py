@@ -35,7 +35,7 @@ EXPERIENCE = [
         "title": "Incoming Graduate Teaching Assistant, Aerospace Control Systems",
         "org": "Purdue University",
         "year": "Jan 2027 - May 2027",
-        "desc": "Lab instruction on feedback control experiments, including the inverted pendulum.",
+        "desc": "Lab instruction on feedback control experiments, inverted pendulum using LQR control.",
         "icon": "fa-chalkboard-user",
     },
     {
