@@ -141,7 +141,7 @@ PROJECTS = [
 
 @app.route('/')
 def index():
-    return render_template('index.html', info=INFO, education=EDUCATION, experience=EXPERIENCE, skills=SKILLS, projects=PROJECTS[:3])
+    return render_template('index.html', info=INFO, education=EDUCATION, experience=EXPERIENCE, skills=SKILLS, projects=PROJECTS)
 
 @app.route('/projects/')
 def projects():
