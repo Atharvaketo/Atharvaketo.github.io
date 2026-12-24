@@ -144,3 +144,5 @@ footer { padding: 30px 0; text-align: center; margin-top: 50px; border-radius: 1
 .subtitle { text-align: center; margin-bottom: 40px; }
 .center-btn { text-align: center; }
 .center-btn .btn-outline { margin-left: 0; }
+.gallery { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin-bottom: 15px; }
+.gallery .project-img { flex: 0 0 100%; scroll-snap-align: start; margin-bottom: 8px; }
