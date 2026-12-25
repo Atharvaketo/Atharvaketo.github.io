@@ -81,7 +81,7 @@ PROJECTS = [
     {
         "title": "Path Planning with Moving Obstacles",
         "category": "Robotics | Purdue team lab",
-        "description": "RRT* path planning on a physical rover. It replanned after 3 mid-run obstacle moves across two tests and kept the 0.45 m clearance in the logged data.",
+        "description": "A* path planning on a physical rover. It replanned after 3 mid-run obstacle moves across two tests and kept the 0.45 m clearance in the logged data.",
         "tech": ["RRT*", "MATLAB", "Motion planning"],
         "link": "",
         "link_text": "",
@@ -138,7 +138,7 @@ PROJECTS = [
         "category": "Machine learning | Research",
         "description": "Predicted lunar surface radiation with 81.47% accuracy from NASA OLTARIS and CRaTER datasets. Endorsed at International Space Station Research and Development Conference (2023) and published in American Journal of Astronomy and Astrophysics (2024).",
         "tech": ["Python", "ARIMA", "PCA"],
-        "link": "https://www.sciencepg.com/article/10.11648/j.ajaa.20241103.11",
+        "link": "https://www.researchgate.net/publication/384442795_Assessment_of_Background_Radiation_Levels_on_the_Lunar_Surface_and_Mapping_the_Lunar_Albedos",
         "link_text": "Read the full paper",
         "videos": [
             {"file": "moon.mp4", "caption": "Illustration: cosmic rays hitting the Moon. Colors show surface brightness, not radiation data"},
